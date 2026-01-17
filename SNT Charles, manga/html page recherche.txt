@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime World - Accueil</title>
+    <link rel="stylesheet" href="style_film.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <h1 class="logo">Anime World</h1>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="mangas.html">Mangas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Accueil -->
+    <main>
+        <section class="hero">
+            <h2>Bienvenue sur Anime World</h2>
+            <p>Explore tes animés préférés, découvre de nouvelles séries et accède directement aux épisodes sur Anime Sama.</p>
+            <a href="mangas.html" class="btn">Voir les Mangas</a>
+        </section>
+
+        <!-- Barre de recherche rapide (filtrera uniquement sur la page Mangas) -->
+        <section class="search-quick">
+            <h3>Rechercher un anime :</h3>
+            <input type="text" id="searchHome" placeholder="Tape le nom d'un anime..." onkeyup="filterHome()">
+            <div id="searchResults"></div>
+        </section>
+    </main>
+
+    <script>
+        // Petit script de recherche rapide (montrer un résultat textuel)
+        const animeList = [
+            "Jujutsu Kaisen",
+            "Haiku",
+            "Re:Monster",
+            "One Piece",
+            "Attaque des Titans",
+            "Solo Leveling",
+            "Hunter x Hunter",
+            "Beast Tamer",
+            "Mashle",
+            "Chainsaw Man"
+        ];
+
+        function filterHome() {
+            const input = document.getElementById('searchHome').value.toLowerCase();
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = "";
+            if(input === "") return;
+            const filtered = animeList.filter(a => a.toLowerCase().includes(input));
+            if(filtered.length === 0){
+                resultsDiv.innerHTML = "<p>Aucun anime trouvé</p>";
+            } else {
+                filtered.forEach(a => {
+                    // Chaque résultat est un lien vers la page Mangas
+                    const p = document.createElement('p');
+                    p.innerHTML = `<a href="mangas.html">${a}</a>`;
+                    resultsDiv.appendChild(p);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
